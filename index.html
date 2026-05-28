@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Charles Reginald Tena — Aspiring Network Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{
+  --black:#04080f;
+  --black2:#070d18;
+  --gold:#c9a84c;
+  --gold2:#ffe08a;
+  --gold3:#a07830;
+  --cyan:#00d4ff;
+  --green:#00ff9d;
+  --red:#e63946;
+  --white:#f0ede6;
+  --muted:rgba(240,237,230,0.45);
+  --border:rgba(201,168,76,0.2);
+  --border2:rgba(201,168,76,0.08);
+  --dim:rgba(201,168,76,0.05);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Space Mono',monospace;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ──── CURSOR ──── */
+#cur{position:fixed;width:12px;height:12px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);mix-blend-mode:exclusion;transition:width .15s,height .15s,background .2s;}
+#cur2{position:fixed;width:44px;height:44px;border:1px solid rgba(201,168,76,0.4);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);}
+body:has(a:hover) #cur,body:has(button:hover) #cur{width:30px;height:30px;background:var(--red);}
+body:has(a:hover) #cur2,body:has(button:hover) #cur2{width:72px;height:72px;}
+
+/* ──── NOISE OVERLAY ──── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.35;}
+
+/* ──── STAR NETWORK CANVAS (background) ──── */
+#bgCanvas{position:fixed;inset:0;z-index:0;}
+
+/* ──── SPIRAL CANVAS (hero overlay) ──── */
+#spiralCanvas{position:absolute;inset:0;z-index:1;pointer-events:none;}
+
+/* ──── HUD CORNERS ──── */
+.hud-corner{position:fixed;width:50px;height:50px;z-index:9000;pointer-events:none;}
+.hud-corner.tl{top:1rem;left:1rem;border-top:2px solid rgba(201,168,76,0.3);border-left:2px solid rgba(201,168,76,0.3);}
+.hud-corner.tr{top:1rem;right:1rem;border-top:2px solid rgba(201,168,76,0.3);border-right:2px solid rgba(201,168,76,0.3);}
+.hud-corner.bl{bottom:1rem;left:1rem;border-bottom:2px solid rgba(201,168,76,0.3);border-left:2px solid rgba(201,168,76,0.3);}
+.hud-corner.br{bottom:1rem;right:1rem;border-bottom:2px solid rgba(201,168,76,0.3);border-right:2px solid rgba(201,168,76,0.3);}
+
+/* ──── NAV ──── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:8000;
+  padding:1.1rem 3.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(to bottom,rgba(4,8,15,0.98),rgba(4,8,15,0.5));
+  border-bottom:1px solid var(--border2);
+  backdrop-filter:blur(12px);
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:0.18em;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 12px rgba(201,168,76,0.4));
+}
+.nav-logo span{color:var(--white);-webkit-text-fill-color:var(--white);}
+.nav-center{display:flex;align-items:center;gap:0.5rem;}
+.nav-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:top;border:1.5px solid var(--gold);box-shadow:0 0 10px rgba(201,168,76,0.35);}
+.nav-tag{font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;}
+.nav-links{display:flex;gap:2.2rem;}
+.nav-links a{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;color:var(--muted);text-decoration:none;text-transform:uppercase;transition:color .3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-status{display:flex;align-items:center;gap:0.5rem;font-size:0.58rem;letter-spacing:0.2em;color:var(--green);}
+.sdot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2s infinite;}
+
+/* ──── HERO ──── */
+#hero{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:0 8vw;
+  gap:4rem;
+  overflow:hidden;
+}
+.hero-left{flex:1;max-width:720px;position:relative;z-index:2;}
+.hero-right{flex-shrink:0;width:340px;position:relative;z-index:2;}
+@media(max-width:1100px){.hero-right{display:none;}}
+
+.hero-eyebrow{
+  font-size:0.6rem;letter-spacing:0.5em;color:var(--gold);text-transform:uppercase;
+  margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;
+  opacity:0;animation:fadeUp .7s .2s forwards;
+}
+.hero-eyebrow::before{content:'';width:30px;height:1px;background:var(--gold);}
+.hero-eyebrow::after{content:'';width:30px;height:1px;background:var(--gold);}
+
+.hero-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(5rem,14vw,11rem);
+  line-height:0.88;
+  letter-spacing:0.03em;
+  background:linear-gradient(135deg,var(--white) 0%,var(--gold) 40%,var(--white) 60%,var(--gold2) 100%);
+  background-size:300% 300%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:gradShift 5s ease infinite,fadeUp .9s .4s both;
+}
+.hero-role{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(1.1rem,2.5vw,1.6rem);
+  color:var(--gold);
+  margin:1.2rem 0 2rem;
+  opacity:0;animation:fadeUp .7s .8s forwards;
+  letter-spacing:0.02em;
+}
+.hero-role strong{font-style:normal;color:var(--white);}
+.hero-desc{
+  font-family:'Space Mono',monospace;
+  font-size:0.78rem;line-height:1.9;color:var(--muted);
+  max-width:580px;margin-bottom:2rem;
+  padding-left:1.4rem;border-left:2px solid var(--gold);
+  opacity:0;animation:fadeUp .7s 1s forwards;
+}
+.hero-desc strong{color:var(--white);}
+.hero-desc .hl{color:var(--gold);}
+
+.hero-tags{display:flex;flex-wrap:wrap;gap:0.55rem;margin-bottom:2.5rem;opacity:0;animation:fadeUp .7s 1.1s forwards;}
+.htag{
+  font-size:0.58rem;letter-spacing:0.15em;padding:0.3rem 0.85rem;
+  border:1px solid var(--border);background:var(--dim);color:var(--white);
+  text-transform:uppercase;transition:all .25s;font-family:'Space Mono',monospace;
+}
+.htag:hover{border-color:var(--gold);color:var(--gold);}
+.htag.gld{border-color:rgba(201,168,76,0.35);color:var(--gold);}
+.htag.grn{border-color:rgba(0,255,157,0.25);color:var(--green);}
+
+.hero-btns{display:flex;gap:1rem;opacity:0;animation:fadeUp .7s 1.2s forwards;}
+.btn-gold{
+  padding:0.9rem 2.5rem;border:1px solid var(--gold);
+  background:transparent;color:var(--gold);
+  font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.25em;
+  text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;
+  text-decoration:none;display:inline-block;transition:color .4s;
+}
+.btn-gold::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold),var(--gold2));transform:translateX(-100%);transition:transform .4s cubic-bezier(0.16,1,0.3,1);}
+.btn-gold:hover::before{transform:translateX(0);}
+.btn-gold:hover{color:var(--black);}
+.btn-gold span{position:relative;z-index:1;}
+.btn-ghost{
+  padding:0.9rem 2.5rem;border:1px solid var(--border);
+  background:transparent;color:var(--muted);
+  font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.25em;
+  text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;
+  transition:border-color .3s,color .3s;
+}
+.btn-ghost:hover{border-color:rgba(240,237,230,0.4);color:var(--white);}
+
+/* ──── HERO RIGHT: PHOTO + TERMINAL ──── */
+.photo-frame{
+  position:relative;border-radius:4px;overflow:hidden;
+  border:1px solid var(--border);
+  box-shadow:0 0 60px rgba(201,168,76,0.08);
+}
+.photo-frame img{width:100%;height:380px;object-fit:cover;object-position:top center;display:block;filter:brightness(0.85) contrast(1.1) saturate(0.85);}
+.photo-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(4,8,15,0.8) 0%,transparent 50%);}
+.photo-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(201,168,76,0.012) 3px,rgba(201,168,76,0.012) 4px);}
+.pc{position:absolute;width:16px;height:16px;}
+.pc.tl{top:8px;left:8px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);}
+.pc.tr{top:8px;right:8px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);}
+.pc.bl{bottom:8px;left:8px;border-bottom:2px solid var(--gold);border-left:2px solid var(--gold);}
+.pc.br{bottom:8px;right:8px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);}
+.photo-label{
+  position:absolute;bottom:0.8rem;left:0;right:0;text-align:center;
+  font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.3em;
+  color:var(--gold);text-transform:uppercase;
+}
+.mini-term{margin-top:0.9rem;background:rgba(4,8,15,0.96);border:1px solid var(--border);overflow:hidden;}
+.mt-bar{background:rgba(201,168,76,0.04);border-bottom:1px solid var(--border2);padding:0.5rem 0.85rem;display:flex;align-items:center;gap:0.45rem;}
+.mt-dot{width:9px;height:9px;border-radius:50%;}
+.mt-dot.r{background:#ff5f57;}.mt-dot.y{background:#ffbd2e;}.mt-dot.g{background:#27c93f;}
+.mt-title{font-family:'Space Mono',monospace;font-size:0.55rem;color:var(--muted);margin-left:auto;letter-spacing:0.1em;}
+.mt-body{padding:0.85rem 1rem;font-family:'Space Mono',monospace;font-size:0.65rem;line-height:1.8;min-height:170px;max-height:200px;overflow:hidden;}
+.tl{display:block;}.tp{color:var(--green);}.tc{color:var(--gold);}.to{color:var(--muted);}.tok{color:var(--green);}.tv{color:var(--white);}.tgold{color:var(--gold);}
+.tcur{display:inline-block;width:7px;height:11px;background:var(--gold);margin-left:2px;animation:blink .8s step-end infinite;vertical-align:middle;}
+
+/* ──── MARQUEE ──── */
+.marquee-wrap{
+  position:relative;z-index:1;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:1rem 0;overflow:hidden;background:rgba(201,168,76,0.03);
+}
+.marquee-track{display:flex;gap:2.5rem;width:max-content;animation:marquee 22s linear infinite;}
+.marquee-item{
+  font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.2em;
+  color:var(--gold);white-space:nowrap;display:flex;align-items:center;gap:2rem;
+  opacity:0.75;
+}
+.marquee-item::after{content:'◆';font-size:0.55rem;opacity:0.5;}
+
+/* ──── SECTIONS ──── */
+section{position:relative;z-index:1;padding:6.5rem 8vw;}
+.sec-eyebrow{font-size:0.58rem;letter-spacing:0.45em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:0.75rem;margin-bottom:0.6rem;}
+.sec-eyebrow::before{content:'';width:26px;height:1px;background:var(--gold);}
+.sec-eyebrow::after{content:'';flex:1;max-width:120px;height:1px;background:linear-gradient(to right,var(--border),transparent);}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,5rem);letter-spacing:0.04em;line-height:0.95;color:var(--white);margin-bottom:0.5rem;}
+.sec-title em{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-style:normal;}
+.sec-sub{font-size:0.78rem;line-height:1.8;color:var(--muted);max-width:600px;margin-top:0.6rem;}
+.sec-head{margin-bottom:4rem;}
+
+/* ──── STATS ──── */
+#stats{background:var(--black2);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;}
+.stat-cell{
+  padding:3rem 2rem;text-align:center;
+  border-right:1px solid var(--border2);position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.stat-cell:last-child{border-right:none;}
+.stat-cell::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s;}
+.stat-cell:hover{background:var(--dim);}
+.stat-cell:hover::before{opacity:1;}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;line-height:1;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-u{font-size:1.8rem;}
+.stat-l{font-size:0.58rem;letter-spacing:0.25em;color:var(--muted);text-transform:uppercase;margin-top:0.3rem;}
+
+/* ──── EXPERIENCE ──── */
+#experience{background:var(--black);}
+.exp-stack{display:flex;flex-direction:column;gap:2rem;}
+.exp-card{
+  border:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(201,168,76,0.04),transparent);
+  position:relative;overflow:hidden;
+  transition:border-color .4s,box-shadow .4s;
+}
+.exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--gold),var(--gold2),var(--gold3));}
+.exp-card:hover{border-color:rgba(201,168,76,0.4);box-shadow:0 0 60px rgba(201,168,76,0.06);}
+.exp-hdr{padding:2rem 2.5rem 1.5rem;border-bottom:1px solid var(--border2);display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;}
+.exp-role{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:0.05em;color:var(--gold);line-height:1;margin-bottom:0.3rem;}
+.exp-co{font-size:0.72rem;font-weight:700;color:var(--muted);letter-spacing:0.2em;text-transform:uppercase;}
+.exp-period{
+  font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;
+  color:var(--green);border:1px solid rgba(0,255,157,0.2);
+  background:rgba(0,255,157,0.04);padding:0.35rem 0.85rem;white-space:nowrap;
+}
+.exp-period.past{color:var(--muted);border-color:rgba(240,237,230,0.12);background:rgba(240,237,230,0.03);}
+.exp-body{padding:2rem 2.5rem;}
+.exp-impact{
+  font-size:0.78rem;font-style:italic;color:var(--muted);line-height:1.8;
+  margin-bottom:1.5rem;padding:1rem 1.3rem;
+  background:rgba(201,168,76,0.04);border-left:2px solid rgba(201,168,76,0.3);
+  font-family:'Playfair Display',serif;
+}
+.exp-kicker{font-size:0.58rem;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem;font-family:'Space Mono',monospace;}
+.exp-ul{list-style:none;}
+.exp-ul li{position:relative;padding:.55rem 0 .55rem 1.8rem;font-size:0.76rem;line-height:1.75;color:var(--muted);border-bottom:1px solid rgba(201,168,76,0.05);transition:color .2s;}
+.exp-ul li:last-child{border-bottom:none;}
+.exp-ul li::before{content:'◆';position:absolute;left:0;top:.65rem;font-size:0.38rem;color:var(--gold);}
+.exp-ul li:hover{color:var(--white);}
+.exp-ul li strong{color:var(--white);}
+.env-row{padding:1rem 2.5rem;border-top:1px solid var(--border2);background:rgba(201,168,76,0.02);display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;}
+.env-lbl{font-size:0.52rem;letter-spacing:0.25em;color:rgba(201,168,76,0.45);text-transform:uppercase;margin-right:0.4rem;font-family:'Space Mono',monospace;}
+.env-t{font-size:0.55rem;padding:0.2rem 0.6rem;border:1px solid var(--border);background:var(--dim);color:var(--muted);letter-spacing:0.06em;font-family:'Space Mono',monospace;transition:all .2s;}
+.env-t:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ──── SDWAN HIGHLIGHT ──── */
+.sdwan-box{
+  margin:2rem 0 0;
+  border:1px solid rgba(0,212,255,0.2);
+  background:linear-gradient(135deg,rgba(0,212,255,0.04),rgba(0,255,157,0.03));
+  padding:1.5rem 1.8rem;
+  position:relative;overflow:hidden;
+}
+.sdwan-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,var(--cyan),var(--green),transparent);}
+.sdwan-head{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.12em;color:var(--cyan);margin-bottom:0.6rem;}
+.sdwan-text{font-size:0.73rem;line-height:1.8;color:var(--muted);}
+.sdwan-text strong{color:var(--white);}
+.sdwan-text .partner{color:var(--cyan);}
+.sdwan-logos{display:flex;gap:1.5rem;margin-top:1rem;flex-wrap:wrap;align-items:center;}
+.sdwan-partner{
+  font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;
+  border:1px solid rgba(0,212,255,0.2);padding:0.35rem 0.9rem;color:var(--cyan);
+  background:rgba(0,212,255,0.05);text-transform:uppercase;
+}
+
+/* ──── GLITCH BAND ──── */
+#glitch-band{
+  position:relative;z-index:1;
+  text-align:center;padding:5rem 8vw;
+  background:var(--black2);
+  border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);
+  overflow:hidden;
+}
+.glitch-word{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(4rem,12vw,10rem);
+  color:var(--white);position:relative;display:inline-block;
+  letter-spacing:0.04em;
+}
+.glitch-word::before{content:attr(data-text);position:absolute;top:0;left:0;color:var(--red);animation:glit1 3.5s infinite;clip-path:polygon(0 0,100% 0,100% 35%,0 35%);}
+.glitch-word::after{content:attr(data-text);position:absolute;top:0;left:0;color:var(--cyan);animation:glit2 3.5s infinite;clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%);}
+.glitch-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;color:var(--gold);margin-top:0.8rem;letter-spacing:0.1em;}
+
+/* ──── SKILLS ──── */
+#skills{background:var(--black);}
+.skills-2col{display:grid;grid-template-columns:1.1fr 1fr;gap:3.5rem;}
+@media(max-width:900px){.skills-2col{grid-template-columns:1fr;}}
+.skill-bars{display:flex;flex-direction:column;gap:1.4rem;}
+.sb{}.sb-row{display:flex;justify-content:space-between;margin-bottom:0.4rem;font-size:0.75rem;}
+.sb-name{color:var(--white);font-family:'Space Mono',monospace;}
+.sb-pct{color:var(--gold);font-family:'Space Mono',monospace;font-size:0.62rem;}
+.sb-trk{height:3px;background:rgba(201,168,76,0.1);position:relative;overflow:hidden;}
+.sb-fill{height:100%;width:0%;background:linear-gradient(to right,var(--gold3),var(--gold),var(--gold2));box-shadow:0 0 8px rgba(201,168,76,0.4);transition:width 1.6s cubic-bezier(0.16,1,0.3,1);}
+.sg-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.sg{border:1px solid var(--border);background:var(--dim);padding:1.3rem 1.4rem;transition:border-color .3s,transform .3s;position:relative;overflow:hidden;}
+.sg::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s;}
+.sg:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-4px);}
+.sg:hover::after{opacity:1;}
+.sg-ico{font-size:1.5rem;margin-bottom:0.6rem;display:block;}
+.sg-name{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.12em;color:var(--gold);margin-bottom:0.7rem;}
+.sg-tags{display:flex;flex-wrap:wrap;gap:0.3rem;}
+.sg-tag{font-size:0.52rem;padding:0.2rem 0.55rem;border:1px solid var(--border);background:rgba(201,168,76,0.03);color:var(--muted);letter-spacing:0.06em;font-family:'Space Mono',monospace;transition:all .2s;}
+.sg-tag:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ──── CERTIFICATIONS ──── */
+#certs{background:var(--black2);}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
+.cc{
+  border:1px solid var(--border);background:var(--dim);
+  padding:1.8rem 2rem;position:relative;overflow:hidden;
+  transition:border-color .35s,transform .35s,box-shadow .35s;
+  display:flex;align-items:flex-start;gap:1.2rem;
+}
+.cc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s;}
+.cc:hover::before{transform:scaleX(1);}
+.cc:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-5px);box-shadow:0 20px 50px rgba(201,168,76,0.06);}
+.cc-logo{width:52px;height:52px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:rgba(255,255,255,0.03);border-radius:4px;overflow:hidden;}
+.cc-logo svg{width:52px;height:52px;}
+.cc-body{}
+.cc-name{font-size:0.88rem;font-weight:700;color:var(--white);margin-bottom:0.22rem;line-height:1.35;font-family:'Space Mono',monospace;}
+.cc-iss{font-size:0.58rem;color:var(--gold);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:0.5rem;}
+.cc-badge{display:inline-flex;align-items:center;gap:0.35rem;font-size:0.52rem;letter-spacing:0.1em;padding:0.18rem 0.6rem;font-family:'Space Mono',monospace;}
+.cc-badge.gold{border:1px solid rgba(201,168,76,0.3);background:rgba(201,168,76,0.06);color:var(--gold);}
+.cc-badge.grn{border:1px solid rgba(0,255,157,0.28);background:rgba(0,255,157,0.05);color:var(--green);}
+.cc-badge.red{border:1px solid rgba(230,57,70,0.28);background:rgba(230,57,70,0.05);color:var(--red);}
+.cc-badge.cyan{border:1px solid rgba(0,212,255,0.28);background:rgba(0,212,255,0.05);color:var(--cyan);}
+
+/* ──── EDUCATION ──── */
+#education{background:var(--black);}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:768px){.edu-grid{grid-template-columns:1fr;}}
+.edu-card{border:1px solid var(--border);background:var(--dim);padding:2rem 2.2rem;position:relative;transition:border-color .3s,transform .3s;}
+.edu-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),transparent);}
+.edu-card:hover{border-color:rgba(201,168,76,0.38);transform:translateX(5px);}
+.edu-school{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:var(--gold);margin-bottom:0.35rem;}
+.edu-deg{font-size:0.82rem;font-weight:700;color:var(--white);margin-bottom:0.35rem;font-family:'Space Mono',monospace;}
+.edu-per{font-size:0.58rem;color:var(--green);letter-spacing:0.2em;font-family:'Space Mono',monospace;}
+
+/* ──── ROADMAP ──── */
+#roadmap{background:var(--black2);text-align:center;}
+.rm-t{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,7vw,6rem);letter-spacing:0.04em;line-height:0.95;background:linear-gradient(135deg,var(--white),var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.8rem;}
+.rm-s{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--muted);max-width:580px;margin:0 auto 4rem;line-height:1.8;}
+.rm-track{position:relative;display:flex;justify-content:center;flex-wrap:wrap;max-width:1000px;margin:0 auto;}
+.rm-track::before{content:'';position:absolute;top:9px;left:8%;right:8%;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,0.3),rgba(201,168,76,0.3),transparent);z-index:0;}
+.rm-n{flex:1;min-width:155px;max-width:200px;padding:0 1rem;text-align:center;z-index:1;}
+.rm-dot{width:18px;height:18px;border-radius:50%;margin:0 auto 1rem;border:2px solid rgba(201,168,76,0.25);background:var(--black2);position:relative;}
+.rm-dot.done{background:var(--gold);border-color:var(--gold);box-shadow:0 0 20px var(--gold),0 0 40px rgba(201,168,76,0.3);}
+.rm-dot.done::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:0.55rem;color:var(--black);font-weight:900;}
+.rm-dot.active{background:var(--green);border-color:var(--green);box-shadow:0 0 20px var(--green),0 0 40px rgba(0,255,157,0.3);animation:pulse 2s infinite;}
+.rm-dot.active::after{content:'⟳';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:var(--black);font-weight:900;animation:spin 2s linear infinite;}
+.rm-lbl{font-size:0.55rem;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.35rem;text-transform:uppercase;font-family:'Space Mono',monospace;}
+.rm-name{font-size:0.82rem;font-weight:700;color:var(--white);font-family:'Space Mono',monospace;}
+.rm-name.dim{color:var(--muted);}
+
+/* ──── CONTACT ──── */
+#contact{background:var(--black);text-align:center;position:relative;overflow:hidden;}
+#contact::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.05) 0%,transparent 70%);animation:pulse 5s ease-in-out infinite;}
+.cnt-inner{position:relative;z-index:1;max-width:760px;margin:0 auto;}
+.cnt-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,9vw,7rem);letter-spacing:0.04em;line-height:0.9;margin-bottom:2rem;}
+.cnt-sub{font-size:0.78rem;color:var(--muted);line-height:1.85;margin-bottom:3rem;}
+.cnt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem;margin-bottom:3rem;}
+.cnt-c{border:1px solid var(--border);background:var(--dim);padding:1.5rem;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:0.45rem;transition:border-color .3s,transform .3s;}
+.cnt-c:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-5px);}
+.ci{font-size:1.5rem;}
+.cl{font-size:0.55rem;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase;font-family:'Space Mono',monospace;}
+.cv{font-size:0.82rem;font-weight:700;color:var(--white);font-family:'Space Mono',monospace;}
+
+/* ──── FOOTER ──── */
+footer{border-top:1px solid var(--border2);padding:2rem 8vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:0.58rem;color:var(--muted);letter-spacing:0.15em;position:relative;z-index:1;font-family:'Space Mono',monospace;}
+.fl{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+/* ──── REVEAL ──── */
+.rev{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s;}
+.rev.vis{opacity:1;transform:translateY(0);}
+
+/* ──── SCROLL CUE ──── */
+.scroll-cue{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.4rem;opacity:0;animation:fadeUp 1s 1.8s forwards;z-index:2;}
+.scroll-cue span{font-size:0.55rem;letter-spacing:0.4em;color:var(--gold);text-transform:uppercase;}
+.scroll-line{width:1px;height:55px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollLine 2s ease-in-out infinite;}
+
+/* ──── KEYFRAMES ──── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@keyframes gradShift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+@keyframes glit1{0%,88%,100%{transform:none;opacity:0;}89%{transform:translate(-3px,-2px);opacity:0.8;}91%{transform:translate(3px,2px);opacity:0.8;}93%{transform:none;opacity:0;}}
+@keyframes glit2{0%,83%,100%{transform:none;opacity:0;}84%{transform:translate(3px,1px);opacity:0.8;}86%{transform:translate(-3px,-1px);opacity:0.8;}88%{transform:none;opacity:0;}}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1;}50%{transform:translate(-50%,-50%) scale(1.2);opacity:0.6;}}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes scrollLine{0%,100%{opacity:0.4;transform:scaleY(1);}50%{opacity:1;transform:scaleY(1.15);}}
+
+@media(max-width:768px){nav{padding:.9rem 1.5rem;}.nav-links{gap:1rem;}section{padding:4rem 5vw;}}
+</style>
+</head>
+<body>
+
+<div id="cur"></div><div id="cur2"></div>
+
+<!-- Star Network Background -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- HUD Corners -->
+<div class="hud-corner tl"></div>
+<div class="hud-corner tr"></div>
+<div class="hud-corner bl"></div>
+<div class="hud-corner br"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-logo">CRT<span>·</span>NET</div>
+  <div class="nav-center">
+    <img class="nav-avatar" src="https://res.cloudinary.com/dnqrfzitp/image/upload/520934835_3084627338371264_2256975827336622961_n_ytifzd" alt="Charles" onerror="this.style.display='none'"/>
+    <span class="nav-tag">Aspiring Network Engineer</span>
+  </div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#certs">Certs</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-status"><span class="sdot"></span>OPEN TO WORK</div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <!-- Spiral Animation Canvas -->
+  <canvas id="spiralCanvas"></canvas>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">IT Professional · Philippines · 2026</div>
+    <h1 class="hero-name">CHARLES<br>REGINALD<br>TENA</h1>
+    <p class="hero-role">GBS Specialist — <strong>IT Professional</strong><br>ISO 27001 Compliance · Technical Support · Infrastructure Support</p>
+    
+<p class="hero-desc">
+Results-driven IT professional with experience in <span class="hl">enterprise technical support</span>,
+infrastructure support, and compliance operations across multinational environments.
+Skilled in <strong>Active Directory</strong>, Microsoft 365, endpoint management, and network troubleshooting
+with proven ability to support <span class="hl">100+ users</span>, resolve technical issues,
+and maintain <strong>ISO 27001 compliance standards</strong>.
+</p>
+
+    
+<div class="hero-tags">
+      <span class="htag">Active Directory</span>
+      <span class="htag">Microsoft 365</span>
+      <span class="htag">Endpoint Mgmt</span>
+      <span class="htag">TCP/IP</span>
+      <span class="htag">DNS / DHCP</span>
+      <span class="htag">ISO 27001</span>
+      <span class="htag gld">ISC² CC</span>
+      <span class="htag gld">Google Cybersecurity</span>
+      <span class="htag grn">Infrastructure Support</span>
+</div>
+
+    <div class="hero-btns">
+      <a href="#contact" class="btn-gold"><span>Get In Touch →</span></a>
+      <a href="#experience" class="btn-ghost">View Experience</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="photo-frame">
+      <img src="https://res.cloudinary.com/dnqrfzitp/image/upload/520934835_3084627338371264_2256975827336622961_n_ytifzd" alt="Charles Reginald Tena" onerror="this.src='https://res.cloudinary.com/dnqrfzitp/image/upload/1e463cdb-2881-4054-bd01-d6800d281d7e_fb4zy1'"/>
+      <div class="photo-ov"></div><div class="photo-scan"></div>
+      <div class="pc tl"></div><div class="pc tr"></div><div class="pc bl"></div><div class="pc br"></div>
+      <div class="photo-label">Charles Reginald Tena · IT Consultant</div>
+    </div>
+    <div class="mini-term">
+      <div class="mt-bar"><div class="mt-dot r"></div><div class="mt-dot y"></div><div class="mt-dot g"></div><span class="mt-title">charles@hgs:~</span></div>
+      <div class="mt-body" id="mtBody"></div>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="mtrack">
+    <span class="marquee-item">VLAN Configuration</span>
+    <span class="marquee-item">SD-WAN Coordination</span>
+    <span class="marquee-item">Active Directory</span>
+    
+    <span class="marquee-item">ISC² CC</span>
+    <span class="marquee-item">LAN / WAN Support</span>
+    <span class="marquee-item">5,000+ Users</span>
+    <span class="marquee-item">CCNA Reviewing</span>
+    <span class="marquee-item">DNS / DHCP / VPN</span>
+    <span class="marquee-item">Enterprise BPO</span>
+    <span class="marquee-item">VLAN Configuration</span>
+    <span class="marquee-item">SD-WAN Coordination</span>
+    <span class="marquee-item">Active Directory</span>
+    
+    <span class="marquee-item">ISC² CC</span>
+    <span class="marquee-item">LAN / WAN Support</span>
+    <span class="marquee-item">5,000+ Users</span>
+    <span class="marquee-item">CCNA Reviewing</span>
+    <span class="marquee-item">DNS / DHCP / VPN</span>
+    <span class="marquee-item">Enterprise BPO</span>
+  </div>
+</div>
+
+<!-- ═══ STATS ═══ -->
+<section id="stats">
+  <div class="stats-row">
+    <div class="stat-cell rev"><div class="stat-n">3</div><div class="stat-l">Users Supported</div></div>
+    <div class="stat-cell rev" style="transition-delay:.08s"><div class="stat-n">3</div><div class="stat-l">BENELUX Regions</div></div>
+    <div class="stat-cell rev" style="transition-delay:.16s"><div class="stat-n">6</div><div class="stat-l">Compliance Operations</div></div>
+    <div class="stat-cell rev" style="transition-delay:.24s"><div class="stat-n">3</div><div class="stat-l">Countries Supported</div></div>
+    <div class="stat-cell rev" style="transition-delay:.32s"><div class="stat-n">7</div><div class="stat-l">Certifications</div></div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience">
+  <div class="sec-head rev">
+    <div class="sec-eyebrow">002 / Experience</div>
+    <h2 class="sec-title">Where I've <em>Deployed</em></h2>
+    <p class="sec-sub">Enterprise infrastructure. Real networks. Real impact. Every day building the expertise to become a network engineer.</p>
+  </div>
+  <div class="exp-stack">
+    <div class="exp-card rev">
+      <div class="exp-hdr">
+        <div>
+          
+<div class="exp-role">GBS Specialist</div>
+          <div class="exp-co">SGS Global Business Services, Inc. · Muntinlupa City</div>
+        </div>
+        <div class="exp-period">● FEB 2026 – PRESENT</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-impact">"Supporting multinational compliance and certification operations across Belgium, Netherlands, and Luxembourg while ensuring audit accuracy and ISO 27001 compliance standards."</div>
+        <div class="exp-kicker">// Key Responsibilities &amp; Compliance Operations</div>
+        <ul class="exp-ul">
+          <li>Conduct administrative and technical reviews of audit documents to ensure compliance with <strong>ISO 27001</strong> and certification standards.</li>
+          <li>Validate audit findings and support ISO certificate issuance for clients across <strong>Belgium, Netherlands, and Luxembourg</strong>.</li>
+          <li>Coordinate with auditors and stakeholders to resolve documentation and compliance issues across multinational environments.</li>
+          <li>Maintain accurate certification records, audit reports, and client data in line with international quality standards.</li>
+          <li>Support enterprise compliance operations while ensuring document accuracy and process consistency.</li>
+        </ul>
+      </div>
+      <div class="env-row">
+
+        <span class="env-lbl">Environment:</span>
+        <span class="env-t">ISO 27001</span><span class="env-t">Audit Review</span>
+        <span class="env-t">Compliance Operations</span><span class="env-t">Documentation Validation</span>
+        <span class="env-t">Client Coordination</span><span class="env-t">Certification Standards</span>
+      </div>
+    </div>
+
+    <div class="exp-card rev" style="transition-delay:.12s">
+      <div class="exp-hdr">
+        <div>
+          <div class="exp-role">IT Technical Support Engineer</div>
+          <div class="exp-co">SGS Philippines Inc. · Makati, PH</div>
+        </div>
+        <div class="exp-period past">SEPT 2024 – FEB 2025 · Internship</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-impact">"Foundational hands-on IT support experience in a multinational corporate environment — the beginning of a journey toward network engineering mastery."</div>
+        <ul class="exp-ul">
+          <li>Provided technical support to <strong>100+ end-users</strong> resolving hardware, software, and network connectivity issues.</li>
+          <li>Set up and maintained desktops, laptops, printers, and mobile devices per corporate security standards.</li>
+          <li>Managed user onboarding/offboarding including <strong>Active Directory and Office 365 account lifecycle</strong>.</li>
+          <li>Maintained IT asset inventory via SharePoint; tracked devices, licenses, and warranty status across the fleet.</li>
+          <li>Escalated security incidents and coordinated vendor repairs and warranty replacements.</li>
+          <li>Conducted IT audits managing the complete <strong>asset lifecycle</strong> from procurement to secure disposal.</li>
+        </ul>
+      </div>
+      <div class="env-row">
+        <span class="env-lbl">Tools:</span>
+        <span class="env-t">Active Directory</span><span class="env-t">Office 365</span>
+        <span class="env-t">SharePoint</span><span class="env-t">ServiceNow</span>
+        <span class="env-t">Hardware Repair</span><span class="env-t">TeamViewer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GLITCH BAND ═══ -->
+<div id="glitch-band">
+  <div class="glitch-word" data-text="LIMITLESS">LIMITLESS</div>
+  <p class="glitch-sub">Powered by curiosity. Built for the network layer.</p>
+</div>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills">
+  <div class="sec-head rev">
+    <div class="sec-eyebrow">003 / Skills</div>
+    <h2 class="sec-title">Technical <em>Arsenal</em></h2>
+    
+<p class="sec-sub">Enterprise technical support, compliance operations, and infrastructure support experience across multinational environments.</p>
+
+  </div>
+  <div class="skills-2col">
+    <div class="skill-bars" id="skillBars">
+      <div class="sb"><div class="sb-row"><span class="sb-name">Active Directory &amp; Group Policy</span><span class="sb-pct">95%</span></div><div class="sb-trk"><div class="sb-fill" data-w="95"></div></div></div>
+      <div class="sb"><div class="sb-row"><span class="sb-name">VLAN Configuration &amp; Management</span><span class="sb-pct">82%</span></div><div class="sb-trk"><div class="sb-fill" data-w="82"></div></div></div>
+      <div class="sb"><div class="sb-row"><span class="sb-name">LAN / WAN Troubleshooting</span><span class="sb-pct">88%</span></div><div class="sb-trk"><div class="sb-fill" data-w="88"></div></div></div>
+      <div class="sb"><div class="sb-row"><span class="sb-name">DNS / DHCP / VPN Support</span><span class="sb-pct">85%</span></div><div class="sb-trk"><div class="sb-fill" data-w="85"></div></div></div>
+      <div class="sb"><div class="sb-row"><span class="sb-name">Windows Server &amp; Endpoint Mgmt</span><span class="sb-pct">90%</span></div><div class="sb-trk"><div class="sb-fill" data-w="90"></div></div></div>
+      <div class="sb"><div class="sb-row"><span class="sb-name">Cybersecurity Fundamentals</span><span class="sb-pct">83%</span></div><div class="sb-trk"><div class="sb-fill" data-w="83"></div></div></div>
+      <div class="sb"><div class="sb-row"><span class="sb-name">L1/L2 Remote &amp; Onsite Support</span><span class="sb-pct">97%</span></div><div class="sb-trk"><div class="sb-fill" data-w="97"></div></div></div>
+      <div class="sb"><div class="sb-row"><span class="sb-name">CCNA Concepts (Actively Studying)</span><span class="sb-pct">65%</span></div><div class="sb-trk"><div class="sb-fill" data-w="65"></div></div></div>
+    </div>
+    <div class="sg-grid">
+      <div class="sg rev"><span class="sg-ico">🌐</span><div class="sg-name">Networking</div><div class="sg-tags"><span class="sg-tag">TCP/IP</span><span class="sg-tag">VLAN</span><span class="sg-tag">SD-WAN</span><span class="sg-tag">DNS/DHCP</span><span class="sg-tag">VPN</span><span class="sg-tag">LAN/WAN</span><span class="sg-tag">Subnetting</span><span class="sg-tag">OSI Model</span></div></div>
+      <div class="sg rev" style="transition-delay:.1s"><span class="sg-ico">🛡️</span><div class="sg-name">Security</div><div class="sg-tags"><span class="sg-tag">ISC² CC</span><span class="sg-tag">Cybersecurity</span><span class="sg-tag">Access Control</span><span class="sg-tag">Incident Resp.</span><span class="sg-tag">Compliance</span><span class="sg-tag">Firewall Basics</span></div></div>
+      <div class="sg rev" style="transition-delay:.2s"><span class="sg-ico">🖥️</span><div class="sg-name">Systems</div><div class="sg-tags"><span class="sg-tag">Windows Server</span><span class="sg-tag">AD/GPO</span><span class="sg-tag">M365</span><span class="sg-tag">Intune</span><span class="sg-tag">macOS</span><span class="sg-tag">ITSM</span></div></div>
+      <div class="sg rev" style="transition-delay:.3s"><span class="sg-ico">🔧</span><div class="sg-name">Tools</div><div class="sg-tags"><span class="sg-tag">ServiceNow</span><span class="sg-tag">SharePoint</span><span class="sg-tag">TeamViewer</span><span class="sg-tag">Asset Mgmt</span><span class="sg-tag">Ticketing</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CERTIFICATIONS ═══ -->
+<section id="certs">
+  <div class="sec-head rev">
+    <div class="sec-eyebrow">004 / Certifications</div>
+    <h2 class="sec-title">Certified <em>Expertise</em></h2>
+    <p class="sec-sub">Industry-recognized certifications spanning cybersecurity, IT support, and infrastructure operations.</p>
+  </div>
+  <div class="certs-grid">
+    
+    <div class="cc rev" style="transition-delay:.07s">
+      <div class="cc-logo"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/><text x="50" y="38" font-family="Arial" font-size="30" fill="#4285F4" text-anchor="middle" font-weight="900">G</text><text x="50" y="55" font-family="Arial" font-size="9" fill="#333" text-anchor="middle">oogle</text><text x="50" y="72" font-family="Arial" font-size="8.5" fill="#34A853" text-anchor="middle" font-weight="bold">CyberSec</text></svg></div>
+      <div class="cc-body"><div class="cc-name">Google Cybersecurity Professional Certificate</div><div class="cc-iss">Google · Verified</div><span class="cc-badge gold">✓ Cybersecurity</span></div>
+    </div>
+    <div class="cc rev" style="transition-delay:.14s">
+      <div class="cc-logo"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#003087"/><text x="50" y="45" font-family="Arial Black" font-size="20" fill="white" text-anchor="middle" font-weight="900">ISC²</text><rect x="20" y="52" width="60" height="2" fill="#00AEEF"/><text x="50" y="70" font-family="Arial" font-size="11" fill="#00AEEF" text-anchor="middle" font-weight="bold">CC</text></svg></div>
+      <div class="cc-body"><div class="cc-name">ISC² Certified in Cybersecurity (CC)</div><div class="cc-iss">ISC² · Verified</div><span class="cc-badge red">✓ ISC² Certified</span></div>
+    </div>
+    <div class="cc rev" style="transition-delay:.21s">
+      <div class="cc-logo"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="38" r="16" fill="none" stroke="#4285F4" stroke-width="4"/><path d="M50 38 L66 38" stroke="#4285F4" stroke-width="4"/><path d="M50 38 L56 28" stroke="#EA4335" stroke-width="4"/><path d="M50 38 L44 28" stroke="#FBBC04" stroke-width="4"/><path d="M50 38 L56 48" stroke="#34A853" stroke-width="4"/><text x="50" y="72" font-family="Arial" font-size="8" fill="#555" text-anchor="middle">IT Support</text></svg></div>
+      <div class="cc-body"><div class="cc-name">Google IT Support Professional Certificate</div><div class="cc-iss">Google · Verified</div><span class="cc-badge gold">✓ IT Support Pro</span></div>
+    </div>
+    <div class="cc rev" style="transition-delay:.28s">
+      <div class="cc-logo"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/><rect x="18" y="18" width="29" height="29" fill="#F25022"/><rect x="53" y="18" width="29" height="29" fill="#7FBA00"/><rect x="18" y="53" width="29" height="29" fill="#00A4EF"/><rect x="53" y="53" width="29" height="29" fill="#FFB900"/></svg></div>
+      <div class="cc-body"><div class="cc-name">Microsoft IT Support Specialist Professional Certificate</div><div class="cc-iss">Microsoft · Verified</div><span class="cc-badge gold">✓ MS Specialist</span></div>
+    </div>
+    <div class="cc rev" style="transition-delay:.35s">
+      <div class="cc-logo"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#00205B"/><text x="50" y="40" font-family="Arial Black" font-size="16" fill="#FCD116" text-anchor="middle" font-weight="900">TESDA</text><rect x="15" y="46" width="70" height="2" fill="#CE1126"/><text x="50" y="62" font-family="Arial" font-size="9" fill="white" text-anchor="middle">CSS NC II</text><text x="50" y="76" font-family="Arial" font-size="7.5" fill="#FCD116" text-anchor="middle">Philippines</text></svg></div>
+      <div class="cc-body"><div class="cc-name">Computer System Servicing NC II</div><div class="cc-iss">TESDA · Philippines</div><span class="cc-badge grn">✓ TESDA Certified</span></div>
+    </div>
+    <div class="cc rev" style="transition-delay:.42s">
+      <div class="cc-logo"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#00205B"/><text x="50" y="40" font-family="Arial Black" font-size="16" fill="#FCD116" text-anchor="middle" font-weight="900">TESDA</text><rect x="15" y="46" width="70" height="2" fill="#CE1126"/><text x="50" y="62" font-family="Arial" font-size="9" fill="white" text-anchor="middle">EIM NC II</text><text x="50" y="76" font-family="Arial" font-size="7.5" fill="#FCD116" text-anchor="middle">Philippines</text></svg></div>
+      <div class="cc-body"><div class="cc-name">Electrical Installation &amp; Maintenance NC II</div><div class="cc-iss">TESDA · Philippines</div><span class="cc-badge grn">✓ TESDA Certified</span></div>
+    </div>
+    <div class="cc rev" style="transition-delay:.49s;border-color:rgba(0,255,157,0.2);">
+      <div class="cc-logo" style="border-color:rgba(0,255,157,0.2);background:rgba(0,255,157,0.04);"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#1ba0d7"/><text x="50" y="38" font-family="Arial Black" font-size="13" fill="white" text-anchor="middle" font-weight="900">CISCO</text><rect x="30" y="42" width="40" height="2" fill="white" opacity="0.5"/><text x="50" y="60" font-family="Arial Black" font-size="18" fill="white" text-anchor="middle" font-weight="900">CCNA</text><text x="50" y="75" font-family="Arial" font-size="8" fill="rgba(255,255,255,0.7)" text-anchor="middle">In Progress</text></svg></div>
+      <div class="cc-body"><div class="cc-name">Cisco CCNA — Currently Reviewing</div><div class="cc-iss">Cisco · In Progress</div><span class="cc-badge grn">⟳ Actively Studying</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EDUCATION ═══ -->
+<section id="education">
+  <div class="sec-head rev">
+    <div class="sec-eyebrow">005 / Education</div>
+    <h2 class="sec-title">Knowledge <em>Foundation</em></h2>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card rev">
+      <div class="edu-school">International Electronics Technology Institute</div>
+      <div class="edu-deg">Bachelor of Science in Computer Engineering</div>
+      <div class="edu-per">SEPT 2021 – JUNE 2025 · College Alabang</div>
+    </div>
+    <div class="edu-card rev" style="transition-delay:.1s">
+      <div class="edu-school">Lakewood School of Alabang Inc.</div>
+      <div class="edu-deg">General Academics — Senior High School</div>
+      <div class="edu-per">JUNE 2019 – JULY 2021</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ROADMAP ═══ -->
+<section id="roadmap">
+  <div class="sec-head rev">
+    <div class="sec-eyebrow">006 / Career Path</div>
+  </div>
+  <h2 class="rm-t rev">BUILDING A<br>GLOBAL IT CAREER</h2>
+  <p class="rm-s rev">Every audit reviewed, every issue resolved, and every enterprise task completed contributes to a stronger foundation in global IT operations and infrastructure support.</p>
+  <div class="rm-track rev">
+    <div class="rm-n"><div class="rm-dot done"></div><div class="rm-lbl">Complete</div><div class="rm-name">B.S. Computer Engineering</div></div>
+    <div class="rm-n"><div class="rm-dot done"></div><div class="rm-name">Cybersecurity Certifications</div></div>
+    <div class="rm-n"><div class="rm-dot done"></div><div class="rm-lbl">Complete</div></div>
+    <div class="rm-n"><div class="rm-dot done"></div><div class="rm-lbl">Complete</div><div class="rm-name">VLAN &amp; SD-WAN Exposure</div></div>
+    <div class="rm-n"><div class="rm-dot active"></div><div class="rm-lbl">⟳ Now</div><div class="rm-name">CCNA Certification</div></div>
+    <div class="rm-n"><div class="rm-dot"></div><div class="rm-lbl">Goal</div><div class="rm-name dim">Network Engineer</div></div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="cnt-inner">
+    <h2 class="cnt-big rev">LET'S<br><em style="font-family:'Playfair Display',serif;font-style:italic;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Connect</em></h2>
+    <p class="cnt-sub rev">Enterprise IT experience, real VLAN and SD-WAN exposure, 7 certifications, and a fire to become a Network Engineer. Let's build something great.</p>
+    <div class="cnt-grid rev">
+      <a href="mailto:charlestena@email.com" class="cnt-c"><span class="ci">📧</span><span class="cl">Email</span><span class="cv" style="font-size:.72rem">charlestena@email.com</span></a>
+      <a href="tel:+639369878784" class="cnt-c"><span class="ci">📱</span><span class="cl">Phone</span><span class="cv">0936 987 8784</span></a>
+      <div class="cnt-c"><span class="ci">📍</span><span class="cl">Location</span><span class="cv">Alabang, Muntinlupa, PH</span></div>
+    </div>
+    <a href="mailto:charlestena@email.com" class="btn-gold rev"><span>Send a Message →</span></a>
+  </div>
+</section>
+
+<footer>
+  <span class="fl">CRT.NET</span>
+  <span>© 2025 CHARLES REGINALD TENA · ASPIRING NETWORK ENGINEER</span>
+  <span style="color:var(--green)">● OPEN TO WORK</span>
+</footer>
+
+<script>
+// ─── CURSOR ───
+const C1=document.getElementById('cur'),C2=document.getElementById('cur2');
+let mx=0,my=0,r2x=0,r2y=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;C1.style.left=mx+'px';C1.style.top=my+'px';});
+(function aC(){r2x+=(mx-r2x)*0.12;r2y+=(my-r2y)*0.12;C2.style.left=r2x+'px';C2.style.top=r2y+'px';requestAnimationFrame(aC);})();
+
+// ─── PARTICLE TRAIL ───
+document.addEventListener('mousemove',e=>{
+  if(Math.random()>.88){
+    const p=document.createElement('div');
+    const s=Math.random()*5+2;
+    const dx=(Math.random()-.5)*70,dy=(Math.random()-.5)*70-15;
+    p.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:${s}px;height:${s}px;border-radius:50%;background:hsl(${38+Math.random()*20},80%,${55+Math.random()*20}%);pointer-events:none;z-index:99990;transform:translate(-50%,-50%);animation:pf 1s ease-out forwards;--dx:${dx}px;--dy:${dy}px;`;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1000);
+  }
+});
+const pStyle=document.createElement('style');
+pStyle.textContent='@keyframes pf{0%{transform:translate(-50%,-50%) scale(1);opacity:1;}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0);opacity:0;}}';
+document.head.appendChild(pStyle);
+
+// ─── STAR NETWORK BACKGROUND CANVAS ───
+const bgCanvas=document.getElementById('bgCanvas'),bgCtx=bgCanvas.getContext('2d');
+let W,H;
+function resize(){W=bgCanvas.width=window.innerWidth;H=bgCanvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+
+const nodes=[];
+for(let i=0;i<160;i++){
+  const t=Math.random()>.85?'hub':Math.random()>.7?'node':'star';
+  nodes.push({
+    x:Math.random()*W,y:Math.random()*H,
+    vx:(Math.random()-.5)*(t==='star'?.45:.22),
+    vy:(Math.random()-.5)*(t==='star'?.45:.22),
+    r:t==='hub'?2.8:t==='node'?1.8:0.9,
+    type:t,
+    a:Math.random(),da:(Math.random()-.5)*.008,
+    pulse:Math.random()*Math.PI*2,ps:Math.random()*.015+.005,
+  });
+}
+
+const pkts=[];
+function spawnP(){
+  if(pkts.length>40)return;
+  const a=nodes[Math.floor(Math.random()*nodes.length)];
+  const b=nodes[Math.floor(Math.random()*nodes.length)];
+  if(a===b)return;
+  const isGold=Math.random()>.4;
+  pkts.push({ax:a.x,ay:a.y,bx:b.x,by:b.y,t:0,spd:Math.random()*.012+.005,gold:isGold});
+}
+setInterval(spawnP,250);
+
+let mxN=W/2,myN=H/2;
+document.addEventListener('mousemove',e=>{mxN=e.clientX;myN=e.clientY;});
+
+function drawBg(){
+  bgCtx.clearRect(0,0,W,H);
+  const atm=bgCtx.createRadialGradient(W*.5,H*.3,0,W*.5,H*.3,Math.max(W,H)*.6);
+  atm.addColorStop(0,'rgba(8,6,2,0.3)');atm.addColorStop(1,'transparent');
+  bgCtx.fillStyle=atm;bgCtx.fillRect(0,0,W,H);
+  const mg=bgCtx.createRadialGradient(mxN,myN,0,mxN,myN,400);
+  mg.addColorStop(0,'rgba(201,168,76,0.05)');mg.addColorStop(1,'transparent');
+  bgCtx.fillStyle=mg;bgCtx.fillRect(0,0,W,H);
+  bgCtx.strokeStyle='rgba(201,168,76,0.028)';bgCtx.lineWidth=1;
+  for(let x=0;x<W;x+=90){bgCtx.beginPath();bgCtx.moveTo(x,0);bgCtx.lineTo(x,H);bgCtx.stroke();}
+  for(let y=0;y<H;y+=90){bgCtx.beginPath();bgCtx.moveTo(0,y);bgCtx.lineTo(W,y);bgCtx.stroke();}
+  nodes.forEach(n=>{
+    n.x+=n.vx;n.y+=n.vy;
+    if(n.x<0||n.x>W)n.vx*=-1;
+    if(n.y<0||n.y>H)n.vy*=-1;
+    n.a+=n.da;if(n.a<0||n.a>1)n.da*=-1;
+    n.pulse+=n.ps;
+  });
+  for(let i=0;i<nodes.length;i++){
+    for(let j=i+1;j<nodes.length;j++){
+      const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      const maxD=nodes[i].type==='hub'||nodes[j].type==='hub'?180:120;
+      if(d<maxD){
+        const al=(1-d/maxD)*0.12;
+        bgCtx.beginPath();bgCtx.moveTo(nodes[i].x,nodes[i].y);bgCtx.lineTo(nodes[j].x,nodes[j].y);
+        bgCtx.strokeStyle=`rgba(201,168,76,${al})`;
+        bgCtx.lineWidth=nodes[i].type==='hub'||nodes[j].type==='hub'?.6:.3;
+        bgCtx.stroke();
+      }
+    }
+  }
+  for(let p of pkts){
+    p.t+=p.spd;if(p.t>=1)continue;
+    const px=p.ax+(p.bx-p.ax)*p.t,py=p.ay+(p.by-p.ay)*p.t;
+    bgCtx.beginPath();bgCtx.arc(px,py,2.2,0,Math.PI*2);
+    bgCtx.fillStyle=p.gold?'rgba(255,224,138,0.95)':'rgba(0,255,157,0.9)';
+    bgCtx.shadowColor=p.gold?'#ffe08a':'#00ff9d';bgCtx.shadowBlur=10;bgCtx.fill();bgCtx.shadowBlur=0;
+  }
+  for(let i=pkts.length-1;i>=0;i--)if(pkts[i].t>=1)pkts.splice(i,1);
+  nodes.forEach(n=>{
+    const md=Math.sqrt((mxN-n.x)**2+(myN-n.y)**2);
+    const gw=md<140?1:0.5;
+    const pp=0.75+Math.sin(n.pulse)*0.25;
+    bgCtx.shadowBlur=0;
+    if(n.type==='hub'){
+      bgCtx.beginPath();bgCtx.arc(n.x,n.y,n.r*3,0,Math.PI*2);
+      bgCtx.strokeStyle=`rgba(201,168,76,${gw*0.1*pp})`;bgCtx.lineWidth=1;bgCtx.stroke();
+      bgCtx.beginPath();bgCtx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      bgCtx.fillStyle=`rgba(201,168,76,${gw*pp})`;bgCtx.shadowColor='#c9a84c';bgCtx.shadowBlur=gw*14;bgCtx.fill();
+    } else if(n.type==='node'){
+      bgCtx.beginPath();bgCtx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      bgCtx.fillStyle=`rgba(255,224,138,${gw*0.7*pp})`;bgCtx.shadowColor='#ffe08a';bgCtx.shadowBlur=gw*6;bgCtx.fill();
+    } else {
+      bgCtx.beginPath();bgCtx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      bgCtx.fillStyle=`rgba(240,237,230,${gw*n.a*0.4})`;bgCtx.fill();
+    }
+    bgCtx.shadowBlur=0;
+  });
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+// ─── SPIRAL ANIMATION (Hero Background) ───
+(function initSpiral(){
+  const canvas = document.getElementById('spiralCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const hero = document.getElementById('hero');
+
+  function resizeSpiral(){
+    const dpr = window.devicePixelRatio || 1;
+    const w = hero.offsetWidth;
+    const h = hero.offsetHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.scale(dpr, dpr);
+    return {w, h, dpr};
+  }
+
+  let dims = resizeSpiral();
+  window.addEventListener('resize', () => { dims = resizeSpiral(); });
+
+  // Spiral math helpers
+  function ease(p, g) {
+    if(p < 0.5) return 0.5 * Math.pow(2*p, g);
+    else return 1 - 0.5 * Math.pow(2*(1-p), g);
+  }
+  function easeOutElastic(x) {
+    const c4 = (2*Math.PI)/4.5;
+    if(x<=0) return 0;
+    if(x>=1) return 1;
+    return Math.pow(2,-8*x)*Math.sin((x*8-0.75)*c4)+1;
+  }
+  function mapR(v, s1, e1, s2, e2){ return s2+(e2-s2)*((v-s1)/(e1-s1)); }
+  function constrain(v, mn, mx){ return Math.min(Math.max(v,mn),mx); }
+  function lerp(a, b, t){ return a*(1-t)+b*t; }
+
+  const cameraZ = -400;
+  const cameraTravelDistance = 3400;
+  const startDotYOffset = 28;
+  const viewZoom = 100;
+  const changeEventTime = 0.32;
+  const trailLength = 80;
+  const numberOfStars = 5000;
+
+  function spiralPath(p) {
+    p = constrain(1.2*p, 0, 1);
+    p = ease(p, 1.8);
+    const n = 6;
+    const theta = 2*Math.PI*n*Math.sqrt(p);
+    const r = 170*Math.sqrt(p);
+    return { x: r*Math.cos(theta), y: r*Math.sin(theta)+startDotYOffset };
+  }
+
+  function rotate(v1x, v1y, v2x, v2y, p, orientation) {
+    const mx = (v1x+v2x)/2, my = (v1y+v2y)/2;
+    const dx = v1x-mx, dy = v1y-my;
+    const angle = Math.atan2(dy, dx);
+    const o = orientation ? -1 : 1;
+    const r = Math.sqrt(dx*dx+dy*dy);
+    const bounce = Math.sin(p*Math.PI)*0.05*(1-p);
+    return {
+      x: mx + r*(1+bounce)*Math.cos(angle+o*Math.PI*easeOutElastic(p)),
+      y: my + r*(1+bounce)*Math.sin(angle+o*Math.PI*easeOutElastic(p))
+    };
+  }
+
+  function showProjectedDot(px3, py3, pz3, sizeFactor, t2) {
+    const newCameraZ = cameraZ + ease(Math.pow(t2,1.2),1.8)*cameraTravelDistance;
+    if(pz3 > newCameraZ) {
+      const depth = pz3 - newCameraZ;
+      const sx = viewZoom*px3/depth;
+      const sy = viewZoom*py3/depth;
+      const sw = 400*sizeFactor/depth;
+      ctx.lineWidth = sw;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 0.5, 0, Math.PI*2);
+      ctx.fill();
+    }
+  }
+
+  // Seed random stars
+  let seed = 1234;
+  function seededRandom(){
+    seed = (seed*9301+49297)%233280;
+    return seed/233280;
+  }
+
+  const stars = [];
+  for(let i=0; i<numberOfStars; i++){
+    const angle = seededRandom()*Math.PI*2;
+    const distance = 30*seededRandom()+15;
+    const rotDir = seededRandom()>0.5?1:-1;
+    const expRate = 1.2+seededRandom()*0.8;
+    const finalScale = 0.7+seededRandom()*0.6;
+    const dx = distance*Math.cos(angle);
+    const dy = distance*Math.sin(angle);
+    const sl = (1-Math.pow(1-seededRandom(),3.0))/1.3;
+    let z = seededRandom()*0.5*cameraZ + cameraTravelDistance + cameraZ;
+    // simplified: just random in range
+    z = lerp(z, cameraTravelDistance/2, 0.3*sl);
+    const sw = Math.pow(seededRandom(), 2.0);
+    stars.push({angle, distance, rotDir, expRate, finalScale, dx, dy, spiralLocation:sl, z, strokeWeightFactor:sw});
+  }
+
+  let time = 0;
+  let lastTs = null;
+
+  function renderSpiral(ts){
+    if(!lastTs) lastTs = ts;
+    const dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+    time = (time + dt/15) % 1;
+
+    const w = hero.offsetWidth;
+    const h = hero.offsetHeight;
+
+    ctx.fillStyle = 'rgba(4,8,15,0.15)';
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.save();
+    ctx.translate(w/2, h/2);
+
+    const t1 = constrain(mapR(time, 0, changeEventTime+0.25, 0, 1), 0, 1);
+    const t2 = constrain(mapR(time, changeEventTime, 1, 0, 1), 0, 1);
+
+    ctx.rotate(-Math.PI*ease(t2,2.7));
+
+    // Draw trail
+    for(let i=0; i<trailLength; i++){
+      const f = mapR(i, 0, trailLength, 1.1, 0.1);
+      const sw = (1.3*(1-t1)+3.0*Math.sin(Math.PI*t1))*f;
+      ctx.fillStyle = 'rgba(201,168,76,0.9)';
+      ctx.lineWidth = sw;
+      const pathTime = t1 - 0.00015*i;
+      const pos = spiralPath(pathTime);
+      const offset = {x: pos.x+5, y: pos.y+5};
+      const rot = rotate(pos.x, pos.y, offset.x, offset.y, Math.sin(time*Math.PI*2)*0.5+0.5, i%2===0);
+      ctx.beginPath();
+      ctx.arc(rot.x, rot.y, sw/2, 0, Math.PI*2);
+      ctx.fill();
+    }
+
+    // Draw stars
+    ctx.fillStyle = 'rgba(255,224,138,0.85)';
+    for(const s of stars){
+      const spiralPos = spiralPath(s.spiralLocation);
+      const q = t1 - s.spiralLocation;
+      if(q > 0){
+        const dp = constrain(4*q, 0, 1);
+        const lin = dp, elas = easeOutElastic(dp), power = Math.pow(dp,2);
+        let easing;
+        if(dp < 0.3) easing = lerp(lin, power, dp/0.3);
+        else if(dp < 0.7) easing = lerp(power, elas, (dp-0.3)/0.4);
+        else easing = elas;
+
+        let sx, sy;
+        if(dp < 0.3){
+          sx = lerp(spiralPos.x, spiralPos.x+s.dx*0.3, easing/0.3);
+          sy = lerp(spiralPos.y, spiralPos.y+s.dy*0.3, easing/0.3);
+        } else if(dp < 0.7){
+          const mp = (dp-0.3)/0.4;
+          const cs = Math.sin(mp*Math.PI)*s.rotDir*1.5;
+          const bx=spiralPos.x+s.dx*0.3, by=spiralPos.y+s.dy*0.3;
+          const tx=spiralPos.x+s.dx*0.7, ty=spiralPos.y+s.dy*0.7;
+          const px=-s.dy*0.4*cs, py2=s.dx*0.4*cs;
+          sx = lerp(bx,tx,mp)+px*mp;
+          sy = lerp(by,ty,mp)+py2*mp;
+        } else {
+          const fp=(dp-0.7)/0.3;
+          const bx=spiralPos.x+s.dx*0.7, by=spiralPos.y+s.dy*0.7;
+          const td=s.distance*s.expRate*1.5;
+          const sa=s.angle+1.2*s.rotDir*fp*Math.PI;
+          const tx=spiralPos.x+td*Math.cos(sa), ty=spiralPos.y+td*Math.sin(sa);
+          sx=lerp(bx,tx,fp); sy=lerp(by,ty,fp);
+        }
+
+        const vx=(s.z-cameraZ)*sx/viewZoom;
+        const vy=(s.z-cameraZ)*sy/viewZoom;
+        let sm = 1.0;
+        if(dp<0.6) sm=1.0+dp*0.2;
+        else{ const tt=(dp-0.6)/0.4; sm=1.2*(1-tt)+s.finalScale*tt; }
+        const dotSize=8.5*s.strokeWeightFactor*sm;
+        showProjectedDot(vx, vy, s.z, dotSize, t2);
+      }
+    }
+
+    // Start dot
+    if(time > changeEventTime){
+      const dy2 = cameraZ*startDotYOffset/viewZoom;
+      ctx.fillStyle='rgba(255,224,138,0.9)';
+      showProjectedDot(0, dy2, cameraTravelDistance, 2.5, t2);
+    }
+
+    ctx.restore();
+    requestAnimationFrame(renderSpiral);
+  }
+  requestAnimationFrame(renderSpiral);
+})();
+
+// ─── TERMINAL ───
+const tLines=[
+  {p:'charles@hgs:~$ ',c:'show vlan brief',d:0},
+  {p:'',c:'',o:'VLAN  Name           Status    Ports',d:550,cl:'to'},
+  {p:'',c:'',o:'10    Sales-VLAN      active    Gi0/1-5',d:780,cl:'tok'},
+  {p:'',c:'',o:'20    IT-VLAN         active    Gi0/6-10',d:1010,cl:'tok'},
+  {p:'',c:'',o:'30    Management      active    Gi0/11',d:1240,cl:'tok'},
+  {p:'charles@hgs:~$ ',c:'whoami',d:1900},
+  {p:'',c:'',o:'aspiring-network-engineer | HGS IT Consultant',d:2450,cl:'tv'},
+  {p:'charles@hgs:~$ ',c:'cat certifications.txt',d:3050},
+  {p:'',c:'',o:'CompTIA N+ | ISC² CC | Google CySec | CCNA[WIP]',d:3650,cl:'tgold'},
+  {p:'charles@hgs:~$ ',c:'',d:4300,cursor:true},
+];
+const tb=document.getElementById('mtBody');
+tLines.forEach(l=>{
+  setTimeout(()=>{
+    const sp=document.createElement('span');sp.className='tl';
+    if(l.p){const pr=document.createElement('span');pr.className='tp';pr.textContent=l.p;sp.appendChild(pr);}
+    if(l.c){const cm=document.createElement('span');cm.className='tc';cm.textContent=l.c;sp.appendChild(cm);}
+    if(l.o){const ot=document.createElement('span');ot.className=l.cl||'to';ot.textContent=l.o;sp.appendChild(ot);}
+    if(l.cursor){const cs=document.createElement('span');cs.className='tcur';sp.appendChild(cs);}
+    tb.appendChild(sp);tb.scrollTop=tb.scrollHeight;
+  },l.d);
+});
+
+// ─── SCROLL REVEAL ───
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.08});
+document.querySelectorAll('.rev').forEach(el=>ro.observe(el));
+
+// ─── SKILL BARS ───
+const bO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('.sb-fill').forEach(b=>{b.style.width=b.dataset.w+'%';});});},{threshold:0.25});
+const sb=document.getElementById('skillBars');
+if(sb)bO.observe(sb);
+
+// ─── ACTIVE NAV ───
+const allS=document.querySelectorAll('section[id]'),navA=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  allS.forEach(s=>{if(window.scrollY>=s.offsetTop-150)cur=s.id;});
+  navA.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--gold)':'';});
+});
+
+// ─── PARALLAX HERO ───
+window.addEventListener('scroll',()=>{
+  const sy=window.scrollY;
+  if(sy<window.innerHeight){
+    const hl=document.querySelector('.hero-left');
+    const hr=document.querySelector('.hero-right');
+    if(hl){hl.style.transform=`translateY(${sy*.1}px)`;hl.style.opacity=1-sy/680;}
+    if(hr){hr.style.transform=`translateY(${sy*.07}px)`;hr.style.opacity=1-sy/680;}
+  }
+});
+</script>
+</body>
+</html>
